@@ -16,6 +16,8 @@ const RESERVED_ALIASES = new Set([
 const MAX_CODE_GENERATION_ATTEMPTS = 5;
 
 const buildShortUrl = (req: Request, shortCode: string): string => {
+  const publicBase = process.env.PUBLIC_BASE_URL?.replace(/\/+$/, '');
+  if (publicBase) return `${publicBase}/${shortCode}`;
   const host = req.get('host') || 'localhost:5000';
   return `${req.protocol}://${host}/${shortCode}`;
 };
