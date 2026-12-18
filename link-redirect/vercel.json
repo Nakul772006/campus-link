@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "https://nakul-urlshortener-api-gbb0fzfqazf7gsas.centralindia-01.azurewebsites.net/:path*"
+    }
+  ]
+}
